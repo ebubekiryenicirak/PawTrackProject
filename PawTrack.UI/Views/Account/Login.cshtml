@@ -1,0 +1,41 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>PawTrack - Login</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+        body { background: #1E1E2E; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .card { background: #313244; border: 1px solid #45475A; border-radius: 12px; padding: 32px; width: 340px; }
+        h1 { color: #CBA6F7; font-size: 28px; text-align: center; margin-bottom: 6px; }
+        .subtitle { color: #A6ADC8; font-size: 13px; text-align: center; margin-bottom: 24px; }
+        label { color: #CDD6F4; font-size: 13px; display: block; margin-bottom: 4px; }
+        input { width: 100%; background: #45475A; border: none; border-radius: 6px; padding: 9px 12px; color: #CDD6F4; font-size: 14px; margin-bottom: 14px; outline: none; }
+        button { width: 100%; background: #CBA6F7; color: #1E1E2E; border: none; border-radius: 8px; padding: 11px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 4px; }
+        button:hover { background: #b48ef0; }
+        .error { color: #F38BA8; font-size: 13px; text-align: center; margin-top: 10px; }
+        .dev { color: #585B70; font-size: 12px; text-align: center; margin-top: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🐾 PawTrack</h1>
+        <p class="subtitle">Pet Shop Management System</p>
+        <form method="post">
+            <label>Username</label>
+            <input name="username" placeholder="Enter username" />
+            <label>Password</label>
+            <input name="password" type="password" placeholder="Enter password" />
+            <button type="submit">Login</button>
+        </form>
+        @if (ViewBag.Error != null)
+        {
+            <p class="error">@ViewBag.Error</p>
+        }
+        <p class="dev">Developed by Ebubekir</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["Active"] = "Home";
+}
+<style>
+    .page-title { font-size: 24px; font-weight: 600; color: #CBA6F7; margin-bottom: 6px; }
+    .subtitle { color: #A6ADC8; font-size: 14px; margin-bottom: 24px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat-card { background: #313244; border: 1px solid #45475A; border-radius: 12px; padding: 20px; text-align: center; }
+    .stat-icon { font-size: 28px; margin-bottom: 8px; }
+    .stat-num { font-size: 28px; font-weight: 600; margin-bottom: 4px; }
+    .stat-lbl { color: #A6ADC8; font-size: 13px; }
+    .alert { background: #313244; border: 1px solid #F38BA8; border-radius: 10px; padding: 16px; margin-bottom: 24px; }
+    .alert-title { color: #F38BA8; font-weight: 600; margin-bottom: 6px; }
+    .nav-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 500px; }
+    .nav-btn { display: block; text-align: center; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+</style>
+<div class="page-title">🐾 PawTrack Dashboard</div>
+<div class="subtitle">Welcome, Admin! Today is @DateTime.Now.ToString("dddd, MMMM dd")</div>
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-icon">📦</div>
+        <div class="stat-num" style="color:#A6E3A1;">@ViewBag.ProductCount</div>
+        <div class="stat-lbl">Products</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-num" style="color:#89B4FA;">@ViewBag.CustomerCount</div>
+        <div class="stat-lbl">Customers</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">💰</div>
+        <div class="stat-num" style="color:#F9E2AF;">$@ViewBag.Revenue.ToString("F2")</div>
+        <div class="stat-lbl">Revenue</div>
+    </div>
+</div>
+@if (ViewBag.LowStock != null && ViewBag.LowStock.Count > 0)
+{
+    <div class="alert">
+        <div class="alert-title">⚠ Low Stock Alert</div>
+        <div style="color:#CDD6F4;font-size:14px;">
+            @foreach (var p in ViewBag.LowStock) { <span>@p.ProductName (@p.StockCount)&nbsp;&nbsp;</span> }
+        </div>
+    </div>
+}
+<div style="color:#CBA6F7;font-weight:600;font-size:16px;margin-bottom:12px;">Quick Navigation</div>
+<div class="nav-grid">
+    <a href="/Inventory" class="nav-btn" style="background:#A6E3A1;color:#1E1E2E;">📦 Inventory</a>
+    <a href="/Sales" class="nav-btn" style="background:#F9E2AF;color:#1E1E2E;">💳 Sales</a>
+    <a href="/Customers" class="nav-btn" style="background:#89B4FA;color:#1E1E2E;">👥 Customers</a>
+    <a href="/Account/Logout" class="nav-btn" style="background:#F38BA8;color:#1E1E2E;">🚪 Logout</a>
+</div>

@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Sales";
+    ViewData["Active"] = "Sales";
+}
+<style>
+    .page-title { font-size: 24px; font-weight: 600; color: #CBA6F7; margin-bottom: 20px; }
+    .form-card { background: #313244; border: 1px solid #45475A; border-radius: 10px; padding: 20px; margin-bottom: 24px; max-width: 480px; }
+    label { color: #CDD6F4; font-size: 13px; display: block; margin-bottom: 4px; margin-top: 12px; }
+    select, input[type=number] { width: 100%; background: #45475A; border: none; border-radius: 6px; padding: 9px 12px; color: #CDD6F4; font-size: 14px; outline: none; }
+    .btn { border: none; border-radius: 6px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; margin-top: 14px; width: 100%; }
+    .btn-yellow { background: #F9E2AF; color: #1E1E2E; }
+    .success { color: #A6E3A1; font-size: 14px; font-weight: 600; margin-top: 10px; }
+    .error { color: #F38BA8; font-size: 14px; margin-top: 10px; }
+    .section-title { color: #CBA6F7; font-weight: 600; font-size: 16px; margin-bottom: 12px; }
+    .sale-card { background: #313244; border: 1px solid #45475A; border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .sale-product { font-weight: 600; color: #CDD6F4; }
+    .sale-date { color: #A6ADC8; font-size: 12px; margin-top: 3px; }
+    .sale-qty { color: #89B4FA; font-size: 12px; }
+    .sale-total { color: #A6E3A1; font-size: 20px; font-weight: 600; }
+</style>
+<div class="page-title">💳 Sales</div>
+<div class="form-card">
+    <form method="post" action="/Sales/ProcessSale">
+        <label>Select Product</label>
+        <select name="productId">
+            @foreach (var p in ViewBag.Products) { <option value="@p.Id">@p.ProductName ($@p.Price.ToString("F2"))</option> }
+        </select>
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="1" value="1" />
+        <button type="submit" class="btn btn-yellow">Process Sale</button>
+    </form>
+    @if (TempData["Success"] != null) { <div class="success">✅ @TempData["Success"]</div> }
+    @if (TempData["Error"] != null) { <div class="error">❌ @TempData["Error"]</div> }
+</div>
+<div class="section-title">Sales History</div>
+@foreach (var s in ViewBag.Sales)
+{
+    <div class="sale-card">
+        <div>
+            <div class="sale-product">@s.Product?.ProductName</div>
+            <div class="sale-date">@s.Date.ToString("MM/dd/yyyy HH:mm")</div>
+            <div class="sale-qty">Qty: @s.Quantity</div>
+        </div>
+        <div class="sale-total">$@s.TotalAmount.ToString("F2")</div>
+    </div>
+}

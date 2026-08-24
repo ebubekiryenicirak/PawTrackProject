@@ -1,0 +1,74 @@
+@using PawTrack.DAL
+@model List<Customer>
+@{
+    ViewData["Title"] = "Customers";
+    ViewData["Active"] = "Customers";
+}
+<style>
+    .page-title { font-size: 24px; font-weight: 600; color: #CBA6F7; margin-bottom: 20px; }
+    .add-form { background: #313244; border: 1px solid #45475A; border-radius: 10px; padding: 16px; margin-bottom: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    input[type=text], input[type=email], input[type=tel] { background: #45475A; border: none; border-radius: 6px; padding: 8px 12px; color: #CDD6F4; font-size: 14px; outline: none; flex: 1; min-width: 140px; }
+    .btn { border: none; border-radius: 6px; padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-blue { background: #89B4FA; color: #1E1E2E; }
+    .btn-green { background: #A6E3A1; color: #1E1E2E; }
+    .btn-red { background: #F38BA8; color: #1E1E2E; }
+    .btn-sm { padding: 2px 8px; font-size: 11px; }
+    .search-bar { width: 100%; background: #313244; border: 1px solid #45475A; border-radius: 8px; padding: 9px 14px; color: #CDD6F4; font-size: 14px; outline: none; margin-bottom: 16px; }
+    .customer-card { background: #313244; border: 1px solid #45475A; border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+    .customer-header { display: flex; justify-content: space-between; align-items: center; }
+    .customer-name { font-weight: 600; font-size: 15px; color: #CDD6F4; }
+    .customer-phone { color: #A6ADC8; font-size: 13px; margin-top: 3px; }
+    .customer-email { color: #89B4FA; font-size: 12px; }
+    .pet-section { margin-top: 10px; border-top: 1px solid #45475A; padding-top: 10px; }
+    .pet-tag { display: inline-flex; align-items: center; gap: 6px; background: #45475A; color: #CBA6F7; border-radius: 5px; padding: 3px 10px; font-size: 12px; margin-right: 6px; margin-bottom: 4px; }
+    .pet-form { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+</style>
+
+<div class="page-title">👥 Customers</div>
+
+<form method="post" action="/Customers/Add" class="add-form">
+    <input type="text" name="name" placeholder="Full name" required />
+    <input type="tel" name="phone" placeholder="Phone" />
+    <input type="email" name="email" placeholder="Email" />
+    <button type="submit" class="btn btn-blue">+ Add Customer</button>
+</form>
+
+<form method="get" action="/Customers/Index">
+    <input type="text" name="search" class="search-bar" placeholder="Search customers..." value="@ViewBag.Search" />
+</form>
+
+@foreach (var c in Model)
+{
+    <div class="customer-card">
+        <div class="customer-header">
+            <div>
+                <div class="customer-name">@c.Name</div>
+                <div class="customer-phone">@c.Phone</div>
+                <div class="customer-email">@c.Email</div>
+            </div>
+            <form method="post" action="/Customers/Delete">
+                <input type="hidden" name="id" value="@c.Id" />
+                <button type="submit" class="btn btn-red" onclick="return confirm('Delete customer?')">🗑</button>
+            </form>
+        </div>
+        <div class="pet-section">
+            <div style="color:#A6ADC8;font-size:12px;margin-bottom:6px;">🐾 Pets</div>
+            @foreach (var pet in c.Pets)
+            {
+                <span class="pet-tag">
+                    @pet.Name (@pet.Species)
+                    <form method="post" action="/Customers/DeletePet" style="display:inline;">
+                        <input type="hidden" name="petId" value="@pet.Id" />
+                        <button type="submit" class="btn btn-red btn-sm" onclick="return confirm('Delete pet?')">✕</button>
+                    </form>
+                </span>
+            }
+            <form method="post" action="/Customers/AddPet" class="pet-form">
+                <input type="hidden" name="customerId" value="@c.Id" />
+                <input type="text" name="petName" placeholder="Pet name" style="min-width:120px;" />
+                <input type="text" name="species" placeholder="Species (Cat, Dog...)" style="min-width:120px;" />
+                <button type="submit" class="btn btn-green">+ Add Pet</button>
+            </form>
+        </div>
+    </div>
+}

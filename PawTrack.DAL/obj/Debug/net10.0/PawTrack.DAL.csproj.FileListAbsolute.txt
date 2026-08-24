@@ -1,0 +1,14 @@
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/bin/Debug/net10.0/PawTrack.DAL.deps.json
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/bin/Debug/net10.0/PawTrack.DAL.runtimeconfig.json
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/bin/Debug/net10.0/PawTrack.DAL.dll
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/bin/Debug/net10.0/PawTrack.DAL.pdb
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/obj/Debug/net10.0/PawTrack.DAL.csproj.AssemblyReference.cache
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/obj/Debug/net10.0/PawTrack.DAL.GeneratedMSBuildEditorConfig.editorconfig
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/obj/Debug/net10.0/PawTrack.DAL.AssemblyInfoInputs.cache
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/obj/Debug/net10.0/PawTrack.DAL.AssemblyInfo.cs
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/obj/Debug/net10.0/PawTrack.DAL.csproj.CoreCompileInputs.cache
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/obj/Debug/net10.0/PawTrack.DAL.dll
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/obj/Debug/net10.0/refint/PawTrack.DAL.dll
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/obj/Debug/net10.0/PawTrack.DAL.pdb
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/obj/Debug/net10.0/PawTrack.DAL.genruntimeconfig.cache
+/Users/ebubekiryenicirak/Desktop/PetShopManager/PawTrackProject/PawTrack.DAL/obj/Debug/net10.0/ref/PawTrack.DAL.dll
